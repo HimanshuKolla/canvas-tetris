@@ -1,0 +1,191 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --text: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 20% -10%, #1f2937 0%, var(--bg) 40%);
+}
+
+.wrap {
+  padding: 16px;
+}
+
+.panel {
+  padding: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.25));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.board-panel {
+  justify-self: center;
+  padding: 12px;
+}
+
+.title {
+  margin: 0 0 8px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+/* Board on the left, a fixed-width sidebar on the right, with no stretched gap between */
+.grid {
+  display: grid;
+  grid-template-columns: auto 260px;
+  gap: 16px;
+  align-items: start;
+  justify-content: center;
+}
+
+.stats {
+  display: grid;
+  gap: 10px;
+}
+
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  padding: 8px 12px;
+  color: var(--text);
+  background: #1f2937;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+kbd {
+  padding: 2px 6px;
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+}
+
+.small {
+  font-size: 13px;
+  line-height: 1.35;
+  opacity: 0.85;
+}
+
+canvas {
+  display: block;
+  background: #0b1022;
+  border-radius: 10px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.touchbar {
+  display: none;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.tbtn {
+  flex: 1;
+  padding: 10px 8px;
+  text-align: center;
+  touch-action: manipulation;
+}
+
+/* Phones and narrow windows: stats on top, board in the middle, touch controls at the bottom.
+   game.js scales the board so everything fits on screen without scrolling. */
+@media (max-width: 800px) {
+  .wrap {
+    width: 100%;
+    padding: 8px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .stats {
+    order: -1;
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+  }
+
+  .stats .panel {
+    padding: 8px 12px;
+  }
+
+  .next-panel .title {
+    margin: 0 0 4px;
+    font-size: 14px;
+  }
+
+  .score-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .controls-help,
+  .btns {
+    grid-column: span 2;
+  }
+
+  .btns button {
+    flex: 1;
+  }
+
+  .board-panel {
+    justify-self: stretch;
+    padding: 8px;
+  }
+
+  .board-panel canvas {
+    margin: 0 auto;
+  }
+
+  .tbtn {
+    min-width: 0;
+    padding: 10px 4px;
+  }
+}
+
+/* Touch screens: show the on-screen controls and hide the keyboard help */
+@media (pointer: coarse) {
+  .touchbar {
+    display: flex;
+  }
+
+  .controls-help {
+    display: none;
+  }
+}
